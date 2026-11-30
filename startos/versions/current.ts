@@ -61,18 +61,18 @@ const toCore = async ({ effects }: { effects: T.Effects }) => {
 }
 
 export const current = VersionInfo.of({
-  version: '#roots:29.4:7',
+  version: '#roots:29.4:8',
   releaseNotes: {
     en_US:
-      'DATUM Gateway can now finish its Bitcoin setup and start: Other Settings gains Block Reserved Weight, the room block templates leave for a mining pool’s coinbase.',
+      'Bitcoin advertises a clearnet address to other nodes only when one is published on the Peer interface.',
     es_ES:
-      'DATUM Gateway ya puede completar su configuración de Bitcoin e iniciarse: Otras configuraciones incorpora Peso reservado del bloque, el espacio que las plantillas de bloque dejan para la coinbase de un pool de minería.',
+      'Bitcoin anuncia una dirección clearnet a otros nodos solo cuando hay una publicada en la interfaz Peer.',
     de_DE:
-      'DATUM Gateway kann seine Bitcoin-Einrichtung jetzt abschließen und starten: Weitere Einstellungen enthalten nun Reserviertes Blockgewicht, den Platz, den Blockvorlagen für die Coinbase eines Mining-Pools freilassen.',
+      'Bitcoin gibt anderen Knoten nur dann eine Clearnet-Adresse bekannt, wenn auf der Peer-Schnittstelle eine veröffentlicht ist.',
     pl_PL:
-      'DATUM Gateway może teraz dokończyć konfigurację Bitcoina i się uruchomić: Inne ustawienia zyskują Zarezerwowaną wagę bloku, czyli miejsce, które szablony bloków zostawiają na coinbase puli wydobywczej.',
+      'Bitcoin ogłasza innym węzłom adres clearnet tylko wtedy, gdy jest on opublikowany w interfejsie Peer.',
     fr_FR:
-      'DATUM Gateway peut désormais terminer sa configuration Bitcoin et démarrer : les Autres paramètres gagnent Poids de bloc réservé, l’espace que les modèles de bloc laissent à la coinbase d’un pool de minage.',
+      "Bitcoin n'annonce une adresse clearnet aux autres nœuds que lorsqu'une adresse est publiée sur l'interface Peer.",
   },
   migrations: {
     up: async ({ effects }) => {},
