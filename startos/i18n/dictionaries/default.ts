@@ -67,15 +67,15 @@ const dict = {
   'Rebuilds the block and chainstate databases starting from genesis. If blocks already exist on disk, these are used rather than being re-downloaded. For pruned nodes, this means downloading the entire blockchain over again.': 501,
   'Blocks not stored on disk will be re-downloaded in order to rebuild the database. If your node is pruned, this action is equivalent to syncing the node from scratch, so this process could take weeks on low-end hardware.': 502,
   Reindex: 503,
-  'Restarting bitcoind with -reindex argument': 504,
-  'The next time bitcoind is started it will be run with the -reindex argument': 505,
+  'Restarting Bitcoin to reindex the blockchain': 504,
+  'Bitcoin will reindex the blockchain the next time it starts': 505,
 
   // actions/reindexChainstate.ts
   'Reindex Chainstate': 600,
   "Rebuilds the chainstate database using existing block index data; as the block index is not rebuilt, 'reindex_chainstate' should be strictly faster than 'reindex'. This action should only be used in the case of chainstate corruption; if the blocks stored on disk are corrupted, the 'reindex' action will need to be run instead.": 601,
   "While faster than 'Reindex', 'Reindex Chainstate' can still take several days or more to complete.": 602,
-  'Restarting bitcoind with -reindex-chainstate argument': 603,
-  'The next time bitcoind is started it will be run with the -reindex-chainstate argument': 604,
+  'Restarting Bitcoin to rebuild the chainstate': 603,
+  'Bitcoin will rebuild the chainstate the next time it starts': 604,
 
   // actions/deletePeers.ts
   'Delete Peer List': 700,
@@ -444,6 +444,11 @@ const dict = {
   'Sends the entire balance of wallet ${wallet} on this node. A sent transaction cannot be reversed: check the address before you submit.': 3201,
   'Must be an amount greater than 0, with up to 8 decimal places.': 3202,
   'Must be greater than 0 and at most 1000 sat/vB, with up to 3 decimal places.': 3203,
+  // main.ts (reindex tasks)
+  'Bitcoin found a corrupt block on disk. This may indicate failing hardware such as memory.': 3204,
+  'Bitcoin found unreadable or corrupt block data.': 3205,
+  'Bitcoin could not load its chainstate database.': 3206,
+  'Pruning is enabled, so the chainstate can only be rebuilt by Reindex Blockchain.': 3207,
 } as const
 
 /**
