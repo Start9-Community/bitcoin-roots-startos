@@ -430,6 +430,10 @@ export default {
     3201: 'Envía todo el saldo de la cartera ${wallet} de este nodo. Una transacción enviada no se puede revertir: comprueba la dirección antes de enviarla.',
     3202: 'Debe ser un importe mayor que 0, con hasta 8 decimales.',
     3203: 'Debe ser mayor que 0 y como máximo 1000 sat/vB, con hasta 3 decimales.',
+    3204: 'Bitcoin encontró un bloque dañado en el disco. Esto puede indicar un fallo de hardware, como la memoria.',
+    3205: 'Bitcoin encontró datos de bloques ilegibles o dañados.',
+    3206: 'Bitcoin no pudo cargar su base de datos chainstate.',
+    3207: 'La poda está activada, por lo que el chainstate solo puede reconstruirse con Reindexar blockchain.',
   } satisfies LangDict,
   de_DE: {
     // main.ts
@@ -860,6 +864,10 @@ export default {
     3201: 'Sendet das gesamte Guthaben der Wallet ${wallet} dieses Knotens. Eine gesendete Transaktion lässt sich nicht rückgängig machen: Prüfen Sie die Adresse, bevor Sie absenden.',
     3202: 'Muss ein Betrag größer als 0 sein, mit bis zu 8 Nachkommastellen.',
     3203: 'Muss größer als 0 und höchstens 1000 sat/vB sein, mit bis zu 3 Nachkommastellen.',
+    3204: 'Bitcoin hat einen beschädigten Block auf dem Datenträger gefunden. Das kann auf defekte Hardware wie den Arbeitsspeicher hindeuten.',
+    3205: 'Bitcoin hat unlesbare oder beschädigte Blockdaten gefunden.',
+    3206: 'Bitcoin konnte seine Chainstate-Datenbank nicht laden.',
+    3207: 'Pruning ist aktiviert, daher kann der Chainstate nur mit „Blockchain neu indizieren“ neu aufgebaut werden.',
   } satisfies LangDict,
   pl_PL: {
     // main.ts
@@ -1290,6 +1298,10 @@ export default {
     3201: 'Wysyła całe saldo portfela ${wallet} na tym węźle. Wysłanej transakcji nie można cofnąć: przed wysłaniem sprawdź adres.',
     3202: 'Musi to być kwota większa od 0, z maksymalnie 8 miejscami po przecinku.',
     3203: 'Musi być większa od 0 i nie większa niż 1000 sat/vB, z maksymalnie 3 miejscami po przecinku.',
+    3204: 'Bitcoin znalazł uszkodzony blok na dysku. Może to wskazywać na awarię sprzętu, na przykład pamięci.',
+    3205: 'Bitcoin znalazł nieczytelne lub uszkodzone dane bloków.',
+    3206: 'Bitcoin nie mógł wczytać bazy danych chainstate.',
+    3207: 'Przycinanie jest włączone, więc chainstate można odbudować tylko przez „Przeindeksuj blockchain”.',
   } satisfies LangDict,
   fr_FR: {
     // main.ts
@@ -1720,5 +1732,9 @@ export default {
     3201: 'Envoie la totalité du solde du portefeuille ${wallet} de ce nœud. Une transaction envoyée est irréversible : vérifiez l’adresse avant de valider.',
     3202: 'Doit être un montant supérieur à 0, avec jusqu’à 8 décimales.',
     3203: 'Doit être supérieur à 0 et au plus 1000 sat/vB, avec jusqu’à 3 décimales.',
+    3204: 'Bitcoin a trouvé un bloc corrompu sur le disque. Cela peut indiquer une panne matérielle, par exemple de la mémoire.',
+    3205: 'Bitcoin a trouvé des données de blocs illisibles ou corrompues.',
+    3206: 'Bitcoin n’a pas pu charger sa base de données chainstate.',
+    3207: 'L’élagage est activé : le chainstate ne peut être reconstruit qu’avec « Réindexer la blockchain ».',
   } satisfies LangDict,
 }

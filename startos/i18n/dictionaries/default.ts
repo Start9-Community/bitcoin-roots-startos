@@ -444,6 +444,11 @@ const dict = {
   'Sends the entire balance of wallet ${wallet} on this node. A sent transaction cannot be reversed: check the address before you submit.': 3201,
   'Must be an amount greater than 0, with up to 8 decimal places.': 3202,
   'Must be greater than 0 and at most 1000 sat/vB, with up to 3 decimal places.': 3203,
+  // main.ts (reindex tasks)
+  'Bitcoin found a corrupt block on disk. This may indicate failing hardware such as memory.': 3204,
+  'Bitcoin found unreadable or corrupt block data.': 3205,
+  'Bitcoin could not load its chainstate database.': 3206,
+  'Pruning is enabled, so the chainstate can only be rebuilt by Reindex Blockchain.': 3207,
 } as const
 
 /**

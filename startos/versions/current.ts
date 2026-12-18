@@ -61,18 +61,18 @@ const toCore = async ({ effects }: { effects: T.Effects }) => {
 }
 
 export const current = VersionInfo.of({
-  version: '#roots:29.4:8',
+  version: '#roots:29.4:9',
   releaseNotes: {
     en_US:
-      'Bitcoin advertises a clearnet address to other nodes only when one is published on the Peer interface.',
+      'When Bitcoin stops because its block data or databases are corrupt, StartOS shows a task to run the reindex that repairs it, instead of restarting Bitcoin repeatedly.',
     es_ES:
-      'Bitcoin anuncia una dirección clearnet a otros nodos solo cuando hay una publicada en la interfaz Peer.',
+      'Cuando Bitcoin se detiene porque sus datos de bloques o sus bases de datos están dañados, StartOS muestra una tarea para ejecutar la reindexación que los repara, en lugar de reiniciar Bitcoin repetidamente.',
     de_DE:
-      'Bitcoin gibt anderen Knoten nur dann eine Clearnet-Adresse bekannt, wenn auf der Peer-Schnittstelle eine veröffentlicht ist.',
+      'Wenn Bitcoin wegen beschädigter Blockdaten oder Datenbanken anhält, zeigt StartOS eine Aufgabe zum Ausführen der Neuindizierung an, die sie repariert, statt Bitcoin immer wieder neu zu starten.',
     pl_PL:
-      'Bitcoin ogłasza innym węzłom adres clearnet tylko wtedy, gdy jest on opublikowany w interfejsie Peer.',
+      'Gdy Bitcoin zatrzymuje się z powodu uszkodzonych danych bloków lub baz danych, StartOS pokazuje zadanie uruchomienia przeindeksowania, które je naprawia, zamiast wielokrotnie restartować Bitcoin.',
     fr_FR:
-      "Bitcoin n'annonce une adresse clearnet aux autres nœuds que lorsqu'une adresse est publiée sur l'interface Peer.",
+      'Lorsque Bitcoin s’arrête parce que ses données de blocs ou ses bases de données sont corrompues, StartOS affiche une tâche pour lancer la réindexation qui les répare, au lieu de redémarrer Bitcoin en boucle.',
   },
   migrations: {
     up: async ({ effects }) => {},
