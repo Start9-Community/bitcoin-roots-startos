@@ -39,12 +39,13 @@ This package is derived from the Bitcoin Knots (pre-RDTS) StartOS package; the t
 
 The node binary does not come from a registry. The repo's own `Dockerfile` downloads the upstream release tarball from the project's **GitHub releases** (the tag is `v${VERSION}`; the tarball filenames carry no version, so the tag is the only thing that selects a release), verifies it, and copies `bitcoind` and `bitcoin-cli` onto a slim Debian base. Three registry images run alongside it.
 
-| Property      | Value                                                                                                                                |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Image         | Built from `Dockerfile` — upstream release binaries on `debian:stable-slim`                                                          |
-| Architectures | x86_64, aarch64 — **no riscv64**: upstream publishes no such build                                                                   |
-| Entrypoint    | `bitcoind`                                                                                                                           |
-| Environment   | `MALLOC_ARENA_MAX=1` for the node daemon (Core's `doc/reduce-memory.md`), on starts after `fullySynced` is set, other than a reindex |
+| Property      | Value                                                                       |
+| ------------- | --------------------------------------------------------------------------- |
+| Image         | Built from `Dockerfile` — upstream release binaries on `debian:stable-slim` |
+| Architectures | x86_64, aarch64 — **no riscv64**: upstream publishes no such build          |
+| Entrypoint    | `bitcoind`                                                                  |
+
+StartOS sets `MALLOC_ARENA_MAX=1` for `bitcoind` at launch when `store.json` marks the node as synced and the command does not request a reindex. Bitcoin can resume an interrupted reindex without a new request, so a resumed reindex may still run with one arena.
 
 Verification machinery is the same distinct-signer quorum the Core and Knots flavors use — `SHA512SUMS.asc` must carry good signatures from a quorum of **distinct** signers holding keys committed under `assets/release-keys/`, counted by primary fingerprint so one signer's subkeys cannot vote twice, with the keyring asserted equal to the pinned set so a stray key cannot join the count — but **the quorum here is 1-of-1**, because upstream signs each release with a single key (`5EADD53F2CD1F0B7AEEE920D25FC5C29CD528E32`, uid `Plan-B`). There is no tolerance for a compromised signer, unlike Core's 5-of-7 or Knots' 3-of-5.
 
@@ -346,7 +347,7 @@ file_models:
   - /root/.bitcoin/store.json
   - /home/i2pd/data/i2pd.conf
 startos_managed_env_vars:
-  - MALLOC_ARENA_MAX # the node daemon only, once synced and not reindexing
+  - MALLOC_ARENA_MAX # see Image and Container Runtime
 dependencies:
   - tor # optional; a running dependency only when onion connectivity is configured
 interfaces:

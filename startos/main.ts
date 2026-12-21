@@ -317,7 +317,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
       subcontainer: bitcoindSub,
       exec: {
         command: ['bitcoind', ...bitcoinArgs],
-        // One arena slows block validation, so a sync or reindex runs without it.
+        // Bitcoin can resume a reindex without a queued request.
         env:
           store.fullySynced && !reindexBlockchain && !rebuildingChainstate
             ? { MALLOC_ARENA_MAX: '1' }
