@@ -44,6 +44,7 @@ The node binary does not come from a registry. The repo's own `Dockerfile` downl
 | Image         | Built from `Dockerfile` — upstream release binaries on `debian:stable-slim` |
 | Architectures | x86_64, aarch64 — **no riscv64**: upstream publishes no such build          |
 | Entrypoint    | `bitcoind`                                                                  |
+| Environment   | `MALLOC_ARENA_MAX=1` for the node daemon, per Core's `doc/reduce-memory.md` |
 
 Verification machinery is the same distinct-signer quorum the Core and Knots flavors use — `SHA512SUMS.asc` must carry good signatures from a quorum of **distinct** signers holding keys committed under `assets/release-keys/`, counted by primary fingerprint so one signer's subkeys cannot vote twice, with the keyring asserted equal to the pinned set so a stray key cannot join the count — but **the quorum here is 1-of-1**, because upstream signs each release with a single key (`5EADD53F2CD1F0B7AEEE920D25FC5C29CD528E32`, uid `Plan-B`). There is no tolerance for a compromised signer, unlike Core's 5-of-7 or Knots' 3-of-5.
 
@@ -344,7 +345,8 @@ file_models:
   - /root/.bitcoin/bitcoin.conf
   - /root/.bitcoin/store.json
   - /home/i2pd/data/i2pd.conf
-startos_managed_env_vars: []
+startos_managed_env_vars:
+  - MALLOC_ARENA_MAX # the node daemon only
 dependencies:
   - tor # optional; a running dependency only when onion connectivity is configured
 interfaces:
