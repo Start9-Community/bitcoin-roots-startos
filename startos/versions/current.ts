@@ -61,18 +61,18 @@ const toCore = async ({ effects }: { effects: T.Effects }) => {
 }
 
 export const current = VersionInfo.of({
-  version: '#roots:29.4:9',
+  version: '#roots:29.4:10',
   releaseNotes: {
-    en_US:
-      'When Bitcoin stops because its block data or databases are corrupt, StartOS shows a task to run the reindex that repairs it, instead of restarting Bitcoin repeatedly.',
-    es_ES:
-      'Cuando Bitcoin se detiene porque sus datos de bloques o sus bases de datos están dañados, StartOS muestra una tarea para ejecutar la reindexación que los repara, en lugar de reiniciar Bitcoin repetidamente.',
-    de_DE:
-      'Wenn Bitcoin wegen beschädigter Blockdaten oder Datenbanken anhält, zeigt StartOS eine Aufgabe zum Ausführen der Neuindizierung an, die sie repariert, statt Bitcoin immer wieder neu zu starten.',
-    pl_PL:
-      'Gdy Bitcoin zatrzymuje się z powodu uszkodzonych danych bloków lub baz danych, StartOS pokazuje zadanie uruchomienia przeindeksowania, które je naprawia, zamiast wielokrotnie restartować Bitcoin.',
-    fr_FR:
-      'Lorsque Bitcoin s’arrête parce que ses données de blocs ou ses bases de données sont corrompues, StartOS affiche une tâche pour lancer la réindexation qui les répare, au lieu de redémarrer Bitcoin en boucle.',
+    en_US: `- Once synced, Bitcoin uses less memory, especially after running for a long time.
+- When Bitcoin stops because its block data or databases are corrupt, StartOS shows a task to run the reindex that repairs it, instead of restarting Bitcoin repeatedly.`,
+    es_ES: `- Una vez sincronizado, Bitcoin usa menos memoria, sobre todo tras mucho tiempo en funcionamiento.
+- Cuando Bitcoin se detiene porque sus datos de bloques o sus bases de datos están dañados, StartOS muestra una tarea para ejecutar la reindexación que los repara, en lugar de reiniciar Bitcoin repetidamente.`,
+    de_DE: `- Nach der Synchronisierung benötigt Bitcoin weniger Arbeitsspeicher, besonders nach längerer Laufzeit.
+- Wenn Bitcoin wegen beschädigter Blockdaten oder Datenbanken anhält, zeigt StartOS eine Aufgabe zum Ausführen der Neuindizierung an, die sie repariert, statt Bitcoin immer wieder neu zu starten.`,
+    pl_PL: `- Po zsynchronizowaniu Bitcoin zużywa mniej pamięci, zwłaszcza po długim czasie działania.
+- Gdy Bitcoin zatrzymuje się z powodu uszkodzonych danych bloków lub baz danych, StartOS pokazuje zadanie uruchomienia przeindeksowania, które je naprawia, zamiast wielokrotnie restartować Bitcoin.`,
+    fr_FR: `- Une fois synchronisé, Bitcoin utilise moins de mémoire, surtout après une longue période de fonctionnement.
+- Lorsque Bitcoin s’arrête parce que ses données de blocs ou ses bases de données sont corrompues, StartOS affiche une tâche pour lancer la réindexation qui les répare, au lieu de redémarrer Bitcoin en boucle.`,
   },
   migrations: {
     up: async ({ effects }) => {},
