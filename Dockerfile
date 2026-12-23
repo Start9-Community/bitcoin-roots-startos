@@ -9,7 +9,7 @@ WORKDIR /build
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
-        ca-certificates wget gnupg && \
+        ca-certificates wget gnupg jq && \
     rm -rf /var/lib/apt/lists/*
 
 # Upstream signs with one key, published only inside the SHA512SUMS it signs;
@@ -86,6 +86,18 @@ RUN grep " $(cat /tarball-name)$" SHA512SUMS | sha512sum -c
 
 # Archive root is bitcoin-roots-<VERSION>/ — stripped so paths below are stable.
 RUN tar -xzf "$(cat /tarball-name)" --strip-components=1
+
+# Both daemon entry points must contain every reindex diagnostic.
+COPY startos/fatalErrorMessages.json /tmp/fatalErrorMessages.json
+RUN set -e; \
+    jq -er '.[].message' /tmp/fatalErrorMessages.json > /tmp/fatal-messages; \
+    missing=0; \
+    while IFS= read -r m; do \
+        for b in bin/bitcoind; do \
+            grep -aqF -- "$m" "$b" || { echo "MISSING FROM $b: $m"; missing=1; }; \
+        done; \
+    done < /tmp/fatal-messages; \
+    [ "$missing" -eq 0 ]
 
 # Final image
 FROM debian:stable-slim
